@@ -1,12 +1,27 @@
+#include <stdlib.h>
 #include <stdio.h>
 
 void merge(int arr[], int left, int mid, int right);
-void mergeSort(int arr[], int left, int right);
+//void mergeSort(int arr[], int left, int right);
 
 
 int main (){
-  
+    int arr[] = {12, 11, 13, 5, 6, 7};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    printf("Given array is \n");
+    for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+    printf("\n");
+
+    merge(arr, 0, (n-1)/2, n - 1);
+
+    printf("Sorted array is \n");
+    for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+    printf("\n");
+
+    return 0;
 }
+
 
 void merge(int arr[], int left, int mid, int right) {
     int n1 = mid - left + 1;
@@ -28,7 +43,7 @@ void merge(int arr[], int left, int mid, int right) {
     free(L);
     free(R);
 }
-
+/*
 void mergeSort(int arr[], int left, int right) {
     if (left < right) {
         int mid = left + (right - left) / 2;
@@ -37,3 +52,4 @@ void mergeSort(int arr[], int left, int right) {
         merge(arr, left, mid, right);
     }
 }
+*/
